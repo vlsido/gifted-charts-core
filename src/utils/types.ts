@@ -414,6 +414,7 @@ export interface Pointer {
   pointerColorsForDataSet?: ColorValue[]
   secondaryPointerColor?: ColorValue
   pointerComponent?: Function
+  pointerStripComponent?: Function
   showPointerStrip?: boolean
   pointerStripWidth?: number
   pointerStripHeight?: number
@@ -421,9 +422,7 @@ export interface Pointer {
   pointerStripUptoDataPoint?: boolean
   hidePointerForMissingValues?: boolean
   hidePointerDataPointForMissingValues?: boolean
-
   horizontalStripConfig?: HorizontalStripConfig
-
   pointerLabelComponent?: Function
   dynamicLegendComponent?: Function
   dynamicLegendContainerStyle?: any

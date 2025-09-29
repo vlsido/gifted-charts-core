@@ -256,6 +256,7 @@ export const defaultPointerConfig = {
   radius: 5,
   pointerColor: 'red',
   pointerComponent: null,
+  pointerStripComponent: null,
   showPointerStrip: true,
   pointerStripHeight: AxesAndRulesDefaults.containerHeight, // gets updated to actual containerHeight
   pointerStripWidth: 1,

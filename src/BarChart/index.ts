@@ -60,7 +60,7 @@ export const useBarChart = (props: extendedBarChartPropsType) => {
   const [points2, setPoints2] = useState('')
   const [arrowPoints, setArrowPoints] = useState('')
   const [selectedIndex, setSelectedIndex] = useState(() => {
-    if(Array.isArray(focusedBarIndex)) {
+    if (Array.isArray(focusedBarIndex)) {
       return focusedBarIndex
     }
     return [focusedBarIndex ?? -1]
@@ -73,7 +73,7 @@ export const useBarChart = (props: extendedBarChartPropsType) => {
   useEffect(() => {
     const newIndex = Array.isArray(focusedBarIndex)
       ? focusedBarIndex
-      : [focusedBarIndex?? -1]
+      : [focusedBarIndex ?? -1]
     setSelectedIndex(newIndex)
   }, [focusedBarIndex])
 
@@ -119,9 +119,9 @@ export const useBarChart = (props: extendedBarChartPropsType) => {
               value: Math.max(
                 // yAxisOffset is reduced from stackItems as long as their cumulative sum is less than yAxisOffset
                 (stackItem.value ?? 0) -
-                  (cumulativeSum < yAxisOffset
-                    ? yAxisOffset - cumulativeSum
-                    : 0),
+                (cumulativeSum < yAxisOffset
+                  ? yAxisOffset - cumulativeSum
+                  : 0),
                 0
               )
             }
@@ -472,6 +472,7 @@ export const useBarChart = (props: extendedBarChartPropsType) => {
   const pointerLabelComponent =
     pointerConfig?.pointerLabelComponent ??
     defaultPointerConfig.pointerLabelComponent
+  const pointerStripComponent = pointerConfig?.pointerStripComponent ?? defaultPointerConfig.pointerStripComponent
   const stripOverPointer =
     pointerConfig?.stripOverPointer ?? defaultPointerConfig.stripOverPointer
   const shiftPointerLabelX =
@@ -551,8 +552,8 @@ export const useBarChart = (props: extendedBarChartPropsType) => {
           const currentValue = props.lineData
             ? props.lineData[i].value
             : stackData
-            ? stackData[i].stacks.reduce((total, item) => total + item.value, 0)
-            : data[i].value
+              ? stackData[i].stacks.reduce((total, item) => total + item.value, 0)
+              : data[i].value
           pp +=
             'L' +
             getXForLineInBar(
@@ -609,8 +610,8 @@ export const useBarChart = (props: extendedBarChartPropsType) => {
           const currentValue = props.lineData
             ? props.lineData[i].value
             : stackData
-            ? stackData[i].stacks.reduce((total, item) => total + item.value, 0)
-            : data[i].value
+              ? stackData[i].stacks.reduce((total, item) => total + item.value, 0)
+              : data[i].value
           p1Array.push([
             getXForLineInBar(
               i,
@@ -748,7 +749,7 @@ export const useBarChart = (props: extendedBarChartPropsType) => {
       const y =
         containerHeight -
         ((stackSum ?? data[initialPointerIndex].value) * containerHeight) /
-          maxValue -
+        maxValue -
         (pointerRadius ?? pointerHeight / 2) +
         10
       if (initialPointerAppearDelay) {
@@ -1022,6 +1023,7 @@ export const useBarChart = (props: extendedBarChartPropsType) => {
     labelsExtraHeight,
     stripOverPointer,
     pointerLabelComponent,
+    pointerStripComponent,
     opacity,
     rotateLabel,
     showXAxisIndices,
